@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUARANIA Finance – Estado Financiero 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── PALETA AZUL CORPORATIVO ── */
+  --navy:       #0a1628;
+  --navy2:      #0d1f3c;
+  --navy3:      #112248;
+  --blue:       #1a3a6e;
+  --blue2:      #1e4d9a;
+  --blue-light: #2d6fd4;
+  --blue-glow:  #4488ff;
+  --gold:       #c9a227;
+  --gold2:      #e8bb40;
+  --gold-light: #f5d060;
+  --silver:     #8fa8c8;
+  --silver2:    #b8cfe8;
+  --white:      #e8f0fa;
+  --white2:     rgba(232,240,250,0.7);
+  --green:      #1ec97e;
+  --red:        #e03d4a;
+  --orange:     #f07830;
+  --glass:      rgba(255,255,255,0.03);
+  --glass2:     rgba(26,58,110,0.3);
+  --border:     rgba(100,150,220,0.12);
+  --border2:    rgba(201,162,39,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  background: var(--navy);
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 0;
+  background-image:
+    radial-gradient(ellipse at 0% 0%,   rgba(30,77,154,0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(201,162,39,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 60% 20%,  rgba(68,136,255,0.06) 0%, transparent 40%);
+}
+
+/* ═══════════════════════════
+   SIDEBAR
+═══════════════════════════ */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sb-brand {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.sb-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  opacity: 0.9;
+}
+.sb-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.sb-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--silver);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.sb-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; flex: 1; }
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 12px; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--silver);
+  cursor: pointer; transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.sb-item:hover { background: var(--glass2); color: var(--white); }
+.sb-item.active {
+  background: linear-gradient(135deg, rgba(45,111,212,0.3), rgba(30,77,154,0.2));
+  border-color: rgba(68,136,255,0.2);
+  color: var(--white);
+}
+.sb-item.active .sb-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.sb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--silver); opacity: 0.4; flex-shrink: 0; transition: all 0.2s; }
+.sb-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+
+.sb-divider { height: 1px; background: var(--border); margin: 12px 20px; }
+
+.sb-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.4; padding: 0 24px; margin-bottom: 6px;
+}
+
+.sb-footer {
+  padding: 16px 20px 0;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.sb-period-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.5; margin-bottom: 8px;
+}
+.sb-period-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+.sb-btn {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+  padding: 4px 10px; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--glass);
+  color: var(--silver); cursor: pointer; transition: all 0.2s;
+}
+.sb-btn:hover, .sb-btn.active {
+  background: rgba(201,162,39,0.15); border-color: var(--border2);
+  color: var(--gold);
+}
+
+/* ═══════════════════════════
+   MAIN CONTENT
+═══════════════════════════ */
+.main {
+  flex: 1;
+  padding: 28px 28px 28px;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--white); letter-spacing: -0.3px;
+}
+.page-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.6; margin-top: 2px;
+}
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--green);
+}
+.live-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.6);} }
+.date-chip {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--silver); opacity: 0.6; letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════
+   SHARED CARD
+═══════════════════════════ */
+.card {
+  background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+.card:hover { box-shadow: 0 8px 40px rgba(10,22,40,0.5); }
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(100,160,255,0.2), transparent);
+}
+
+.card-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.7;
+}
+.card-actions { display: flex; gap: 4px; }
+.ca-btn {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px;
+  padding: 3px 8px; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--glass);
+  color: var(--silver); cursor: pointer; transition: all 0.15s;
+}
+.ca-btn:hover, .ca-btn.active {
+  background: rgba(201,162,39,0.15); border-color: var(--border2); color: var(--gold);
+}
+
+/* ═══════════════════════════
+   KPI CARDS ROW
+═══════════════════════════ */
+.kpi-row { display: grid; grid-template-columns: repeat(6,1fr); gap: 12px; }
+
+.kpi-card {
+  background: linear-gradient(135deg, var(--navy2), var(--navy3));
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 18px;
+  position: relative; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(10,22,40,0.6); }
+.kpi-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  border-radius: 0 0 14px 14px;
+}
+.kpi-card.c-blue::after   { background: linear-gradient(90deg, var(--blue2), var(--blue-glow)); }
+.kpi-card.c-gold::after   { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.kpi-card.c-green::after  { background: linear-gradient(90deg, #0e8050, var(--green)); }
+.kpi-card.c-red::after    { background: linear-gradient(90deg, #881828, var(--red)); }
+.kpi-card.c-silver::after { background: linear-gradient(90deg, var(--blue), var(--silver2)); }
+.kpi-card.c-orange::after { background: linear-gradient(90deg, #884400, var(--orange)); }
+
+.kpi-label {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.55; margin-bottom: 8px;
+}
+.kpi-value {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; line-height: 1; color: var(--white);
+  letter-spacing: -0.5px; transition: all 0.35s;
+}
+.kpi-sub {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+  font-size: 10px; color: var(--silver); opacity: 0.5;
+  margin-top: 6px; display: flex; align-items: center; gap: 5px;
+}
+.delta {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 11px; padding: 1px 6px; border-radius: 4px;
+}
+.delta.up   { background: rgba(30,201,126,0.12); color: var(--green); }
+.delta.down { background: rgba(224,61,74,0.12);  color: var(--red); }
+.kpi-spark { margin-top: 10px; }
+
+/* ═══════════════════════════
+   GRID LAYOUTS
+═══════════════════════════ */
+.row-2-1 { display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
+.row-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row-3   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.row-2   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ═══════════════════════════
+   CHART TOOLTIP
+═══════════════════════════ */
+.tt {
+  position: absolute;
+  background: var(--navy2);
+  border: 1px solid var(--border2);
+  border-radius: 8px; padding: 8px 13px;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--white); pointer-events: none; opacity: 0;
+  transition: opacity 0.15s; white-space: nowrap; z-index: 50;
+  line-height: 1.7; letter-spacing: 0.3px;
+}
+
+/* chart legend */
+.leg { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+.leg-item {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+  color: var(--silver); opacity: 0.65; text-transform: uppercase; letter-spacing: 0.5px;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.leg-item:hover { opacity: 1; }
+.leg-item.dim { opacity: 0.2; }
+.leg-dot { width: 22px; height: 3px; border-radius: 2px; }
+
+/* ═══════════════════════════
+   EBITDA WATERFALL
+═══════════════════════════ */
+.waterfall-wrap { width: 100%; }
+.wf-bar-group { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding: 0 4px; }
+.wf-col { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+.wf-bar {
+  width: 100%; border-radius: 4px 4px 0 0;
+  position: relative; cursor: pointer;
+  transition: filter 0.15s;
+}
+.wf-bar:hover { filter: brightness(1.25); }
+.wf-bar-connector {
+  position: absolute; top: 0; right: -6px; width: 6px; height: 1px;
+  background: rgba(255,255,255,0.15); z-index: 1;
+}
+.wf-val {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--silver); text-align: center; line-height: 1.3;
+}
+.wf-lbl {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--silver); opacity: 0.5; text-align: center;
+}
+
+/* ═══════════════════════════
+   DEUDA / LEVERAGE
+═══════════════════════════ */
+.gauge-big-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto; }
+.gauge-big-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gbg { fill: none; stroke: rgba(100,150,220,0.1); stroke-width: 14; }
+.garc { fill: none; stroke-width: 14; stroke-linecap: round; transition: stroke-dasharray 1.4s cubic-bezier(.4,0,.2,1); }
+.gauge-big-ov {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.gauge-big-val {
+  font-family: 'DM Serif Display', serif; font-size: 32px;
+  line-height: 1; color: var(--white);
+}
+.gauge-big-lbl {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.5; margin-top: 3px;
+}
+.gauge-metrics { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+.gm-item { text-align: center; }
+.gm-val {
+  font-family: 'DM Serif Display', serif; font-size: 18px;
+  color: var(--white);
+}
+.gm-lbl {
+  font-family: 'DM Mono', monospace; font-size: 8px;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.45; margin-top: 2px;
+}
+
+/* ═══════════════════════════
+   ROE / ROA TABLE
+═══════════════════════════ */
+.fin-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.fin-table th {
+  font-family: 'DM Mono', monospace; font-size: 8.5px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--silver); opacity: 0.4; padding: 5px 8px;
+  text-align: left; border-bottom: 1px solid var(--border);
+}
+.fin-table td {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+  font-size: 12px; color: var(--white2);
+  padding: 8px 8px; border-bottom: 1px solid rgba(100,150,220,0.06);
+}
+.fin-table tr { cursor: pointer; transition: background 0.15s; }
+.fin-table tr:hover td { background: rgba(45,111,212,0.08); color: var(--white); }
+.fin-table .val-col {
+  font-family: 'DM Mono', monospace; font-weight: 500;
+  font-size: 11px; text-align: right; color: var(--white);
+}
+.fin-table .delta-col { text-align: right; }
+.trend-spark { display: inline-block; }
+
+/* ═══════════════════════════
+   CAPITAL DE TRABAJO
+═══════════════════════════ */
+.ct-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid rgba(100,150,220,0.06);
+}
+.ct-item:last-child { border-bottom: none; }
+.ct-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.ct-info { flex: 1; }
+.ct-name {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--white2);
+}
+.ct-sub {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  color: var(--silver); opacity: 0.4; letter-spacing: 0.5px;
+}
+.ct-bar-track {
+  width: 90px; height: 4px; background: rgba(100,150,220,0.1);
+  border-radius: 2px; overflow: hidden; flex-shrink: 0;
+}
+.ct-bar-fill { height: 100%; border-radius: 2px; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+.ct-val {
+  font-family: 'DM Mono', monospace; font-weight: 500;
+  font-size: 11px; color: var(--white); width: 52px; text-align: right; flex-shrink: 0;
+}
+
+/* ═══════════════════════════
+   OPEX BREAKDOWN
+═══════════════════════════ */
+.opex-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 0; border-bottom: 1px solid rgba(100,150,220,0.05);
+  cursor: pointer; transition: background 0.15s; border-radius: 4px; padding: 7px 4px;
+}
+.opex-row:hover { background: rgba(45,111,212,0.07); }
+.opex-row:last-child { border-bottom: none; }
+.opex-cat {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+  color: var(--white2); width: 110px; flex-shrink: 0;
+}
+.opex-track { flex: 1; height: 5px; background: rgba(100,150,220,0.1); border-radius: 3px; overflow: hidden; }
+.opex-fill { height: 100%; border-radius: 3px; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+.opex-pct {
+  font-family: 'DM Mono', monospace; font-weight: 500;
+  font-size: 10px; color: var(--silver); width: 32px; text-align: right; flex-shrink: 0;
+}
+.opex-val {
+  font-family: 'DM Mono', monospace; font-weight: 500;
+  font-size: 10px; color: var(--white); width: 50px; text-align: right; flex-shrink: 0;
+}
+
+/* ═══════════════════════════
+   ANIMATIONS
+═══════════════════════════ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.ani { animation: fadeUp 0.6s cubic-bezier(.4,0,.2,1) both; }
+.d1{animation-delay:.04s;} .d2{animation-delay:.10s;} .d3{animation-delay:.17s;}
+.d4{animation-delay:.24s;} .d5{animation-delay:.32s;} .d6{animation-delay:.40s;}
+.d7{animation-delay:.48s;} .d8{animation-delay:.56s;}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ════════ SIDEBAR ════════ -->
+<div class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-tag">Finance · 2025</div>
+    <div class="sb-name">GUARANIA</div>
+    <div class="sb-sub">Tech S.A. · PY</div>
+  </div>
+
+  <div class="sb-section-label">Módulos</div>
+  <div class="sb-nav">
+    <div class="sb-item active"><span class="sb-icon">📊</span><span>Resumen Financiero</span><div class="sb-dot"></div></div>
+    <div class="sb-item"><span class="sb-icon">💰</span><span>Ingresos & P&L</span><div class="sb-dot"></div></div>
+    <div class="sb-item"><span class="sb-icon">📈</span><span>EBITDA</span><div class="sb-dot"></div></div>
+    <div class="sb-item"><span class="sb-icon">🏦</span><span>Balance General</span><div class="sb-dot"></div></div>
+    <div class="sb-item"><span class="sb-icon">💸</span><span>Flujo de Caja</span><div class="sb-dot"></div></div>
+    <div class="sb-item"><span class="sb-icon">⚙️</span><span>OPEX</span><div class="sb-dot"></div></div>
+  </div>
+
+  <div class="sb-divider"></div>
+  <div class="sb-section-label">Período</div>
+  <div style="padding:0 12px;">
+    <div class="sb-period-label">Trimestre</div>
+    <div class="sb-period-btns">
+      <button class="sb-btn active" onclick="setPeriod(this,'Q1')">Q1</button>
+      <button class="sb-btn" onclick="setPeriod(this,'Q2')">Q2</button>
+      <button class="sb-btn" onclick="setPeriod(this,'Q3')">Q3</button>
+      <button class="sb-btn" onclick="setPeriod(this,'Q4')">Q4</button>
+    </div>
+    <div class="sb-period-label" style="margin-top:10px;">Año</div>
+    <div class="sb-period-btns">
+      <button class="sb-btn active" onclick="setYear(this,'2025')">2025</button>
+      <button class="sb-btn" onclick="setYear(this,'2024')">2024</button>
+    </div>
+  </div>
+
+  <div class="sb-footer">
+    <div class="live-badge" style="margin-bottom:6px;"><div class="live-dot"></div>En vivo</div>
+    <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--silver);opacity:0.4;letter-spacing:0.5px;" id="sbDate"></div>
+  </div>
+</div>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar ani d1">
+    <div>
+      <div class="page-title">Estado Financiero</div>
+      <div class="page-sub">Guarania Tech S.A. · Q1 2025 vs Q1 2024 · En Guaraníes (₲)</div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge"><div class="live-dot"></div>Actualizado ahora</div>
+      <div class="date-chip" id="topDate"></div>
+    </div>
+  </div>
+
+  <!-- ════ KPI CARDS ════ -->
+  <div class="kpi-row ani d2">
+    <div class="kpi-card c-blue" onclick="flashKPI(this)">
+      <div class="kpi-label">Ingresos Totales</div>
+      <div class="kpi-value" id="kv1">₲ 18.4B</div>
+      <div class="kpi-sub"><span class="delta up">▲ 23.1%</span> vs Q1 2024</div>
+      <div class="kpi-spark"><canvas id="sp1" width="180" height="26"></canvas></div>
+    </div>
+    <div class="kpi-card c-gold" onclick="flashKPI(this)">
+      <div class="kpi-label">EBITDA</div>
+      <div class="kpi-value" id="kv2">₲ 5.9B</div>
+      <div class="kpi-sub"><span class="delta up">▲ 18.4%</span> Margen: 32.1%</div>
+      <div class="kpi-spark"><canvas id="sp2" width="180" height="26"></canvas></div>
+    </div>
+    <div class="kpi-card c-green" onclick="flashKPI(this)">
+      <div class="kpi-label">Utilidad Neta</div>
+      <div class="kpi-value" id="kv3">₲ 3.2B</div>
+      <div class="kpi-sub"><span class="delta up">▲ 21.3%</span> Margen: 17.4%</div>
+      <div class="kpi-spark"><canvas id="sp3" width="180" height="26"></canvas></div>
+    </div>
+    <div class="kpi-card c-red" onclick="flashKPI(this)">
+      <div class="kpi-label">OPEX Total</div>
+      <div class="kpi-value" id="kv4">₲ 7.8B</div>
+      <div class="kpi-sub"><span class="delta down">▲ 8.2%</span> 42.4% de ingresos</div>
+      <div class="kpi-spark"><canvas id="sp4" width="180" height="26"></canvas></div>
+    </div>
+    <div class="kpi-card c-silver" onclick="flashKPI(this)">
+      <div class="kpi-label">ROE</div>
+      <div class="kpi-value" id="kv5">24.6%</div>
+      <div class="kpi-sub"><span class="delta up">▲ 3.2pp</span> ROA: 14.1%</div>
+      <div class="kpi-spark"><canvas id="sp5" width="180" height="26"></canvas></div>
+    </div>
+    <div class="kpi-card c-orange" onclick="flashKPI(this)">
+      <div class="kpi-label">Capital de Trabajo</div>
+      <div class="kpi-value" id="kv6">₲ 4.7B</div>
+      <div class="kpi-sub"><span class="delta up">▲ 12.8%</span> Ratio: 1.8x</div>
+      <div class="kpi-spark"><canvas id="sp6" width="180" height="26"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ════ ROW: Ingresos vs Costos + Deuda/Leverage ════ -->
+  <div class="row-2-1 ani d3">
+
+    <!-- Ingresos / EBITDA / Utilidad line chart -->
+    <div class="card">
+      <div class="tt" id="tt1"></div>
+      <div class="card-header">
+        <div>
+          <div class="card-title">Evolución Trimestral 2025 vs 2024</div>
+        </div>
+        <div class="card-actions">
+          <button class="ca-btn active" id="bl-ing" onclick="toggleL('ing')">Ingresos</button>
+          <button class="ca-btn active" id="bl-ebi" onclick="toggleL('ebi')">EBITDA</button>
+          <button class="ca-btn active" id="bl-net" onclick="toggleL('net')">Utilidad</button>
+          <button class="ca-btn active" id="bl-i24" onclick="toggleL('i24')">2024</button>
+        </div>
+      </div>
+      <svg id="lineChart" viewBox="0 0 580 180" style="width:100%;height:180px;" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="gIng" x1="0%"><stop offset="0%" style="stop-color:#1e4d9a"/><stop offset="100%" style="stop-color:#4488ff"/></linearGradient>
+          <linearGradient id="gEbi" x1="0%"><stop offset="0%" style="stop-color:#9a7200"/><stop offset="100%" style="stop-color:#e8bb40"/></linearGradient>
+          <linearGradient id="gNet" x1="0%"><stop offset="0%" style="stop-color:#0e8050"/><stop offset="100%" style="stop-color:#1ec97e"/></linearGradient>
+          <linearGradient id="aIng" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#2d6fd4;stop-opacity:0.2"/>
+            <stop offset="100%" style="stop-color:#2d6fd4;stop-opacity:0"/>
+          </linearGradient>
+          <filter id="gf1"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- Grid -->
+        <line x1="0" y1="20"  x2="580" y2="20"  stroke="rgba(100,150,220,0.06)" stroke-width="1"/>
+        <line x1="0" y1="60"  x2="580" y2="60"  stroke="rgba(100,150,220,0.06)" stroke-width="1"/>
+        <line x1="0" y1="100" x2="580" y2="100" stroke="rgba(100,150,220,0.06)" stroke-width="1"/>
+        <line x1="0" y1="140" x2="580" y2="140" stroke="rgba(100,150,220,0.06)" stroke-width="1"/>
+        <!-- Y labels -->
+        <text x="2" y="18"  fill="rgba(143,168,200,0.35)" font-size="8" font-family="DM Mono">24B</text>
+        <text x="2" y="58"  fill="rgba(143,168,200,0.35)" font-size="8" font-family="DM Mono">18B</text>
+        <text x="2" y="98"  fill="rgba(143,168,200,0.35)" font-size="8" font-family="DM Mono">12B</text>
+        <text x="2" y="138" fill="rgba(143,168,200,0.35)" font-size="8" font-family="DM Mono">6B</text>
+        <!-- Area -->
+        <path id="areaIng" d="" fill="url(#aIng)"/>
+        <!-- Lines 2025 -->
+        <path id="lIng" d="" fill="none" stroke="url(#gIng)" stroke-width="2.5" filter="url(#gf1)" stroke-dasharray="1200" stroke-dashoffset="1200" style="transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)"/>
+        <path id="lEbi" d="" fill="none" stroke="url(#gEbi)" stroke-width="2"   filter="url(#gf1)" stroke-dasharray="1200" stroke-dashoffset="1200" style="transition:stroke-dashoffset 1.6s 0.2s cubic-bezier(.4,0,.2,1)"/>
+        <path id="lNet" d="" fill="none" stroke="url(#gNet)" stroke-width="2"   filter="url(#gf1)" stroke-dasharray="1200" stroke-dashoffset="1200" style="transition:stroke-dashoffset 1.6s 0.4s cubic-bezier(.4,0,.2,1)"/>
+        <!-- 2024 dashed -->
+        <path id="lI24" d="" fill="none" stroke="rgba(100,150,220,0.35)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7" style="transition:opacity 0.3s"/>
+        <!-- Points -->
+        <g id="lPts"></g>
+        <!-- Q labels -->
+        <text x="120" y="176" fill="rgba(143,168,200,0.4)" font-size="9" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">Q1</text>
+        <text x="265" y="176" fill="rgba(143,168,200,0.4)" font-size="9" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">Q2</text>
+        <text x="410" y="176" fill="rgba(143,168,200,0.4)" font-size="9" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">Q3</text>
+        <text x="555" y="176" fill="rgba(143,168,200,0.4)" font-size="9" font-family="Barlow Condensed" font-weight="700" text-anchor="middle">Q4</text>
+      </svg>
+      <div class="leg">
+        <div class="leg-item" id="legIng" onclick="toggleL('ing')"><div class="leg-dot" style="background:linear-gradient(90deg,#1e4d9a,#4488ff)"></div>Ingresos 2025</div>
+        <div class="leg-item" id="legEbi" onclick="toggleL('ebi')"><div class="leg-dot" style="background:linear-gradient(90deg,#9a7200,#e8bb40)"></div>EBITDA 2025</div>
+        <div class="leg-item" id="legNet" onclick="toggleL('net')"><div class="leg-dot" style="background:linear-gradient(90deg,#0e8050,#1ec97e)"></div>Utilidad 2025</div>
+        <div class="leg-item" id="legI24" onclick="toggleL('i24')"><div class="leg-dot" style="background:rgba(100,150,220,0.5);border-top:1px dashed rgba(100,150,220,0.5);height:1px;"></div>Ingresos 2024</div>
+      </div>
+    </div>
+
+    <!-- Deuda / Leverage -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Deuda & Apalancamiento</div>
+      </div>
+      <div class="gauge-big-wrap">
+        <svg viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="gDeuda" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#1e4d9a"/>
+              <stop offset="60%" style="stop-color:#c9a227"/>
+              <stop offset="100%" style="stop-color:#e03d4a"/>
+            </linearGradient>
+          </defs>
+          <circle class="gbg" cx="80" cy="80" r="62"/>
+          <circle class="garc" id="gDeudaArc" cx="80" cy="80" r="62" stroke="url(#gDeuda)" stroke-dasharray="0 390"/>
+        </svg>
+        <div class="gauge-big-ov">
+          <div class="gauge-big-val" id="deudaVal">0x</div>
+          <div class="gauge-big-lbl">Deuda/EBITDA</div>
+        </div>
+      </div>
+      <div class="gauge-metrics">
+        <div class="gm-item">
+          <div class="gm-val">₲ 8.4B</div>
+          <div class="gm-lbl">Deuda Total</div>
+        </div>
+        <div class="gm-item" style="padding:0 12px;border-left:1px solid var(--border);border-right:1px solid var(--border);">
+          <div class="gm-val">₲ 2.1B</div>
+          <div class="gm-lbl">Caja & Equiv.</div>
+        </div>
+        <div class="gm-item">
+          <div class="gm-val">₲ 6.3B</div>
+          <div class="gm-lbl">Deuda Neta</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="opex-row" style="padding:5px 4px;">
+          <div class="opex-cat" style="font-size:10px;">Corto Plazo</div>
+          <div class="opex-track"><div class="opex-fill" id="dtCP" style="width:0%;background:linear-gradient(90deg,#1e4d9a,#4488ff);"></div></div>
+          <div class="opex-val">₲ 2.8B</div>
+        </div>
+        <div class="opex-row" style="padding:5px 4px;">
+          <div class="opex-cat" style="font-size:10px;">Largo Plazo</div>
+          <div class="opex-track"><div class="opex-fill" id="dtLP" style="width:0%;background:linear-gradient(90deg,#c9a227,#e8bb40);"></div></div>
+          <div class="opex-val">₲ 5.6B</div>
+        </div>
+        <div class="opex-row" style="padding:5px 4px;">
+          <div class="opex-cat" style="font-size:10px;">Ratio Cobertura</div>
+          <div class="opex-track"><div class="opex-fill" id="dtCov" style="width:0%;background:linear-gradient(90deg,#0e8050,#1ec97e);"></div></div>
+          <div class="opex-val">3.4x</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ROW: EBITDA Waterfall + OPEX ════ -->
+  <div class="row-2 ani d4">
+
+    <!-- EBITDA Waterfall -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">EBITDA · Cascada Q1 2025</div>
+      </div>
+      <div id="wfWrap" class="wf-bar-group"></div>
+    </div>
+
+    <!-- OPEX Breakdown -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Desglose OPEX · Q1 2025</div>
+        <div class="card-actions">
+          <button class="ca-btn active" id="opex-pct-btn" onclick="toggleOpexView('pct')">%</button>
+          <button class="ca-btn" id="opex-val-btn" onclick="toggleOpexView('val')">₲</button>
+        </div>
+      </div>
+      <div id="opexList"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--silver);opacity:0.6;">OPEX Total</div>
+        <div style="font-family:'DM Mono',monospace;font-weight:500;font-size:13px;color:var(--white);">₲ 7.8B <span style="font-size:10px;color:var(--red);"> ▲ 8.2%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ROW: ROE/ROA tabla + Capital de Trabajo ════ -->
+  <div class="row-2 ani d5">
+
+    <!-- ROE / ROA / Ratios table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Indicadores de Rendimiento</div>
+      </div>
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Q1 2025</th>
+            <th>Q1 2024</th>
+            <th style="text-align:right">Variación</th>
+            <th style="text-align:right">Tendencia</th>
+          </tr>
+        </thead>
+        <tbody id="ratioTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Capital de Trabajo -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Capital de Trabajo</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;">Ratio: 1.8x</div>
+      </div>
+      <div id="ctList"></div>
+      <div style="margin-top:14px;padding:12px;background:rgba(45,111,212,0.08);border-radius:8px;border:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--silver);opacity:0.6;">Capital Neto de Trabajo</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--green);">₲ 4.7B</span>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--silver);opacity:0.4;margin-top:3px;letter-spacing:0.5px;">Activo Corriente − Pasivo Corriente · Q1 2025</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+/* ═══════════════════════ DATE ═══════════════════════ */
+function updateDate(){
+  const d=new Date();
+  const s=d.toLocaleDateString('es-PY',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('topDate').textContent=s;
+  document.getElementById('sbDate').textContent=s;
+}
+updateDate(); setInterval(updateDate,1000);
+
+/* ═══════════════════════ SIDEBAR ═══════════════════════ */
+function setPeriod(btn,q){
+  document.querySelectorAll('.sb-period-btns .sb-btn').forEach((b,i)=>{if(i<4)b.classList.remove('active');});
+  btn.classList.add('active');
+}
+function setYear(btn,y){
+  document.querySelectorAll('.sb-period-btns .sb-btn').forEach((b,i)=>{if(i>=4)b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+/* ═══════════════════════ SPARKLINES ═══════════════════════ */
+const spColors=['#4488ff','#e8bb40','#1ec97e','#e03d4a','#8fa8c8','#f07830'];
+const spData=[
+  [12,13.5,11.8,15,14.2,16.8,15.5,17.9,16.8,18.4,17.2,19.1],
+  [3.5,4,3.8,4.8,4.5,5.2,4.9,5.8,5.4,5.9,5.5,6.2],
+  [1.8,2.1,1.9,2.6,2.4,2.9,2.7,3.2,2.9,3.2,3.0,3.5],
+  [5.5,5.8,5.6,6.2,6.0,6.8,6.5,7.2,6.9,7.8,7.2,8.1],
+  [20,21,20.5,22,21.5,23,22.5,24,23.5,24.6,24,25],
+  [3.2,3.5,3.3,3.9,3.7,4.2,4.0,4.6,4.3,4.7,4.5,5.0],
+];
+function drawSpark(id,data,color){
+  const c=document.getElementById(id); if(!c)return;
+  const ctx=c.getContext('2d'),w=c.width,h=c.height;
+  const mn=Math.min(...data),mx=Math.max(...data),rng=mx-mn||1;
+  ctx.clearRect(0,0,w,h);
+  const step=w/(data.length-1);
+  const pts=data.map((v,i)=>({x:i*step,y:h-((v-mn)/rng*(h-5))-3}));
+  ctx.beginPath(); ctx.moveTo(pts[0].x,h);
+  pts.forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.lineTo(pts[pts.length-1].x,h); ctx.closePath();
+  const gr=ctx.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,color+'33'); gr.addColorStop(1,color+'00');
+  ctx.fillStyle=gr; ctx.fill();
+  ctx.beginPath(); pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.strokeStyle=color; ctx.lineWidth=1.8; ctx.stroke();
+  const l=pts[pts.length-1];
+  ctx.beginPath(); ctx.arc(l.x,l.y,2.5,0,Math.PI*2);
+  ctx.fillStyle=color; ctx.fill();
+}
+spData.forEach((_,i)=>drawSpark('sp'+(i+1),spData[i],spColors[i]));
+
+/* ═══════════════════════ KPI FLASH ═══════════════════════ */
+function flashKPI(card){
+  const v=card.querySelector('.kpi-value');
+  v.style.color='var(--gold2)'; v.style.transform='scale(1.06)';
+  setTimeout(()=>{v.style.color='';v.style.transform='';},400);
+}
+
+/* ═══════════════════════ LINE CHART ═══════════════════════ */
+// Q data: [Q1,Q2,Q3,Q4] in billions
+const qIng25=[18.4,21.2,23.8,26.5];
+const qEbi25=[5.9, 7.1, 8.2, 9.6];
+const qNet25=[3.2, 3.9, 4.5, 5.3];
+const qIng24=[14.9,17.1,19.4,21.6];
+
+function buildPath2(data,W,H,pL,pR,pT,pB){
+  const mn=Math.min(...data,0),mx=Math.max(...data);
+  const rng=mx-mn||1;
+  const xs=[120,265,410,555];
+  return data.map((v,i)=>({x:xs[i],y:pT+(1-(v-mn)/rng)*(H-pT-pB)}));
+}
+function pts2D(pts){return 'M'+pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L');}
+
+function buildLineChart(){
+  const W=580,H=180,pT=22,pB=20;
+  const pIng=buildPath2(qIng25,W,H,0,0,pT,pB);
+  const pEbi=buildPath2(qEbi25,W,H,0,0,pT,pB);
+  const pNet=buildPath2(qNet25,W,H,0,0,pT,pB);
+  const pI24=buildPath2(qIng24,W,H,0,0,pT,pB);
+
+  document.getElementById('lIng').setAttribute('d',pts2D(pIng));
+  document.getElementById('lEbi').setAttribute('d',pts2D(pEbi));
+  document.getElementById('lNet').setAttribute('d',pts2D(pNet));
+  document.getElementById('lI24').setAttribute('d',pts2D(pI24));
+
+  const last=pIng[pIng.length-1];
+  document.getElementById('areaIng').setAttribute('d',pts2D(pIng)+` L${last.x},${H} L${pIng[0].x},${H} Z`);
+
+  // Points with tooltip
+  const g=document.getElementById('lPts'); g.innerHTML='';
+  const quarters=['Q1 2025','Q2 2025','Q3 2025','Q4 2025'];
+  pIng.forEach((p,i)=>{
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r','4.5');
+    c.setAttribute('fill','#2d6fd4');c.setAttribute('filter','url(#gf1)');c.style.cursor='pointer';
+    c.addEventListener('mouseenter',e=>{
+      c.setAttribute('r','6');
+      showTT('tt1',`${quarters[i]}\nIngresos: ₲${qIng25[i]}B\nEBITDA:   ₲${qEbi25[i]}B\nUtilidad: ₲${qNet25[i]}B`,e,document.getElementById('lineChart').closest('.card'));
+    });
+    c.addEventListener('mouseleave',()=>{c.setAttribute('r','4.5');hideTT('tt1');});
+    g.appendChild(c);
+  });
+}
+buildLineChart();
+setTimeout(()=>['lIng','lEbi','lNet','lI24'].forEach(id=>document.getElementById(id).style.strokeDashoffset='0'),500);
+
+const lineState={ing:true,ebi:true,net:true,i24:true};
+function toggleL(key){
+  lineState[key]=!lineState[key];
+  const map={ing:'lIng',ebi:'lEbi',net:'lNet',i24:'lI24'};
+  const legMap={ing:'legIng',ebi:'legEbi',net:'legNet',i24:'legI24'};
+  const btnMap={ing:'bl-ing',ebi:'bl-ebi',net:'bl-net',i24:'bl-i24'};
+  document.getElementById(map[key]).style.opacity=lineState[key]?'1':'0';
+  document.getElementById('areaIng').style.opacity=(key==='ing'&&!lineState[key])?'0':'1';
+  document.getElementById(legMap[key]).classList.toggle('dim',!lineState[key]);
+  document.getElementById(btnMap[key]).classList.toggle('active',lineState[key]);
+}
+
+function showTT(id,text,e,card){
+  const tt=document.getElementById(id);
+  tt.innerHTML=text.replace(/\n/g,'<br>');
+  tt.style.opacity='1';
+  const r=card.getBoundingClientRect();
+  tt.style.left=(e.clientX-r.left+12)+'px';
+  tt.style.top=(e.clientY-r.top-70)+'px';
+}
+function hideTT(id){document.getElementById(id).style.opacity='0';}
+
+/* ═══════════════════════ DEUDA GAUGE ═══════════════════════ */
+const DEUDA_CIRC=390; // 2π×62
+function animDeuda(target,max){
+  let cur=0;
+  const step=target/60;
+  const arc=document.getElementById('gDeudaArc');
+  const val=document.getElementById('deudaVal');
+  const iv=setInterval(()=>{
+    cur=Math.min(cur+step,target);
+    arc.setAttribute('stroke-dasharray',`${(cur/max)*DEUDA_CIRC} ${DEUDA_CIRC}`);
+    val.textContent=cur.toFixed(1)+'x';
+    if(cur>=target)clearInterval(iv);
+  },16);
+}
+setTimeout(()=>{
+  animDeuda(1.42,4); // 1.42x Deuda/EBITDA, max scale 4x
+  setTimeout(()=>{
+    document.getElementById('dtCP').style.width='33%';
+    document.getElementById('dtLP').style.width='67%';
+    document.getElementById('dtCov').style.width='85%';
+  },200);
+},600);
+
+/* ═══════════════════════ EBITDA WATERFALL ═══════════════════════ */
+const wfData=[
+  {label:'Ingresos',  val:18.4, type:'pos',  color:'#2d6fd4'},
+  {label:'Costo Venta',val:-7.2, type:'neg',  color:'#e03d4a'},
+  {label:'Margen Bruto',val:11.2,type:'total',color:'#4488ff'},
+  {label:'RRHH',       val:-2.1, type:'neg',  color:'#e03d4a'},
+  {label:'Marketing',  val:-1.4, type:'neg',  color:'#f07830'},
+  {label:'Tech & Inf.',val:-0.9, type:'neg',  color:'#f07830'},
+  {label:'Admin.',     val:-0.9, type:'neg',  color:'#e03d4a'},
+  {label:'EBITDA',     val:5.9,  type:'total',color:'#e8bb40'},
+];
+function buildWaterfall(){
+  const wrap=document.getElementById('wfWrap'); wrap.innerHTML='';
+  const maxH=150;
+  const maxAbs=Math.max(...wfData.map(d=>Math.abs(d.val)));
+  wfData.forEach((d,i)=>{
+    const h=Math.round((Math.abs(d.val)/maxAbs)*maxH);
+    const col=document.createElement('div'); col.className='wf-col';
+
+    const bar=document.createElement('div'); bar.className='wf-bar';
+    bar.style.cssText=`height:0px;background:${d.color};border-radius:${d.type==='neg'?'0 0 4px 4px':'4px 4px 0 0'};opacity:${d.type==='total'?'1':'0.85'};`;
+    bar.title=`${d.label}: ₲${Math.abs(d.val)}B`;
+    bar.addEventListener('mouseenter',()=>bar.style.opacity='1');
+    bar.addEventListener('mouseleave',()=>bar.style.opacity=d.type==='total'?'1':'0.85');
+    setTimeout(()=>{
+      bar.style.transition='height 0.8s cubic-bezier(.4,0,.2,1)';
+      bar.style.height=h+'px';
+    },300+i*80);
+
+    const valEl=document.createElement('div'); valEl.className='wf-val';
+    valEl.textContent=(d.val>0?'+':'')+d.val+'B';
+    valEl.style.color=d.val>0?'var(--green)':d.type==='total'?'var(--gold)':'var(--red)';
+
+    const lblEl=document.createElement('div'); lblEl.className='wf-lbl';
+    lblEl.textContent=d.label;
+
+    if(d.type!=='neg'){
+      col.appendChild(valEl); col.appendChild(bar); col.appendChild(lblEl);
+    } else {
+      col.appendChild(bar); col.appendChild(valEl); col.appendChild(lblEl);
+    }
+    if(d.type==='total') bar.style.border=`1px solid ${d.color}44`;
+    wrap.appendChild(col);
+  });
+}
+buildWaterfall();
+
+/* ═══════════════════════ OPEX ═══════════════════════ */
+const opexData=[
+  {cat:'RRHH & Nómina',     pct:27, val:'₲ 2.1B', color:'#2d6fd4'},
+  {cat:'Marketing',          pct:18, val:'₲ 1.4B', color:'#e8bb40'},
+  {cat:'Tech & Infraestr.',  pct:12, val:'₲ 0.9B', color:'#1ec97e'},
+  {cat:'Administración',     pct:12, val:'₲ 0.9B', color:'#e03d4a'},
+  {cat:'Logística',          pct:10, val:'₲ 0.8B', color:'#f07830'},
+  {cat:'I+D',                pct:8,  val:'₲ 0.6B', color:'#8fa8c8'},
+  {cat:'Otros',              pct:13, val:'₲ 1.1B', color:'#4488ff'},
+];
+let opexView='pct';
+function toggleOpexView(v){
+  opexView=v;
+  document.getElementById('opex-pct-btn').classList.toggle('active',v==='pct');
+  document.getElementById('opex-val-btn').classList.toggle('active',v==='val');
+  renderOpex();
+}
+function renderOpex(){
+  const list=document.getElementById('opexList'); list.innerHTML='';
+  opexData.forEach((d,i)=>{
+    const row=document.createElement('div'); row.className='opex-row';
+    row.innerHTML=`
+      <div class="opex-cat">${d.cat}</div>
+      <div class="opex-track"><div class="opex-fill" id="opf${i}" style="width:0%;background:${d.color};"></div></div>
+      <div class="opex-pct">${d.pct}%</div>
+      <div class="opex-val">${opexView==='pct'?d.val:d.pct+'%'}</div>`;
+    list.appendChild(row);
+    setTimeout(()=>document.getElementById('opf'+i).style.width=d.pct+'%',200+i*60);
+  });
+}
+renderOpex();
+
+/* ═══════════════════════ RATIO TABLE ═══════════════════════ */
+const ratios=[
+  {ind:'ROE',           q25:'24.6%',q24:'21.4%',delta:'+3.2pp',up:true,  spark:[20,21,21.5,22,23,23.5,24,24.6]},
+  {ind:'ROA',           q25:'14.1%',q24:'11.9%',delta:'+2.2pp',up:true,  spark:[11,11.5,12,12.5,13,13.5,13.8,14.1]},
+  {ind:'Margen EBITDA', q25:'32.1%',q24:'28.5%',delta:'+3.6pp',up:true,  spark:[27,28,28.5,29,30,30.5,31,32.1]},
+  {ind:'Margen Neto',   q25:'17.4%',q24:'14.8%',delta:'+2.6pp',up:true,  spark:[14,14.5,15,15.5,16,16.5,17,17.4]},
+  {ind:'Deuda/EBITDA',  q25:'1.42x',q24:'1.85x',delta:'−0.43x',up:true,  spark:[2.1,2.0,1.9,1.8,1.7,1.6,1.5,1.42]},
+  {ind:'Ratio Corriente',q25:'1.80x',q24:'1.62x',delta:'+0.18x',up:true, spark:[1.5,1.55,1.6,1.65,1.68,1.72,1.76,1.80]},
+];
+const tbody=document.getElementById('ratioTable');
+ratios.forEach((r,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td style="font-weight:700;color:var(--white);">${r.ind}</td>
+    <td class="val-col" style="color:var(--gold2);">${r.q25}</td>
+    <td class="val-col" style="opacity:0.5;">${r.q24}</td>
+    <td class="delta-col"><span class="delta ${r.up?'up':'down'}">${r.delta}</span></td>
+    <td style="text-align:right;"><canvas id="rs${i}" width="70" height="22"></canvas></td>`;
+  tbody.appendChild(tr);
+  setTimeout(()=>drawSpark('rs'+i,r.spark,r.up?'#1ec97e':'#e03d4a'),400+i*60);
+});
+
+/* ═══════════════════════ CAPITAL DE TRABAJO ═══════════════════════ */
+const ctItems=[
+  {icon:'💰',bg:'rgba(45,111,212,0.15)', name:'Activo Corriente',   sub:'Caja + CxC + Inventario', val:'₲ 11.2B', pct:100, color:'#2d6fd4'},
+  {icon:'📦',bg:'rgba(30,201,126,0.12)', name:'Inventario',          sub:'Celulares + MacBooks',     val:'₲ 4.8B',  pct:43,  color:'#1ec97e'},
+  {icon:'🧾',bg:'rgba(232,187,64,0.12)', name:'Cuentas por Cobrar',  sub:'DSO: 28 días',             val:'₲ 3.6B',  pct:32,  color:'#e8bb40'},
+  {icon:'🏛️',bg:'rgba(224,61,74,0.12)',  name:'Pasivo Corriente',    sub:'Proveedores + Deuda CP',   val:'₲ 6.5B',  pct:58,  color:'#e03d4a'},
+];
+const ctList=document.getElementById('ctList');
+ctItems.forEach((c,i)=>{
+  const el=document.createElement('div'); el.className='ct-item';
+  el.innerHTML=`
+    <div class="ct-icon" style="background:${c.bg}">${c.icon}</div>
+    <div class="ct-info">
+      <div class="ct-name">${c.name}</div>
+      <div class="ct-sub">${c.sub}</div>
+    </div>
+    <div class="ct-bar-track"><div class="ct-bar-fill" id="ct${i}" style="width:0%;background:${c.color};"></div></div>
+    <div class="ct-val">${c.val}</div>`;
+  ctList.appendChild(el);
+  setTimeout(()=>document.getElementById('ct'+i).style.width=c.pct+'%',300+i*80);
+});
+
+/* ═══════════════════════ LIVE SIMULATION ═══════════════════════ */
+setInterval(()=>{
+  // Subtly nudge Q4 ingreso
+  qIng25[3]=+(qIng25[3]+(Math.random()-.5)*0.4).toFixed(1);
+  qEbi25[3]=+(qEbi25[3]+(Math.random()-.5)*0.2).toFixed(1);
+  qNet25[3]=+(qNet25[3]+(Math.random()-.5)*0.15).toFixed(1);
+  buildLineChart();
+},6000);
+</script>
+</body>
+</html>
